@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2-Story French Cottage Backyard Study — 2D Plans &amp; Staircase Options</title>
+  <script src="./assets/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      transition: all 140ms ease; white-space: nowrap; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .sheet-stage {
+      position: relative;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 48vh;
+      max-height: 76vh;
+    }
+    .sheet-canvas-wrap {
+      display: inline-block;
+      transform-origin: top left;
+      padding: 10px;
+      transition: width 140ms ease;
+    }
+    .sheet-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
+          <nav class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 shrink-0">
+            <a href="./index.html" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white no-underline">3D Model</a>
+            <a href="./renders.html" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white no-underline">3D Renders</a>
+            <a href="./plans.html" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-900 text-white no-underline">2D Plans</a>
+          </nav>
+          <span class="hidden md:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap">
+            Fl 2 Over ADU + Encroaching Over Dining · 3 Stair Setups
+          </span>
+        </div>
+        <a href="/backyard-design-study/"
+           class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 no-underline">
+          ← 1-Story
+        </a>
+      </div>
+
+      <!-- Sheet Switcher Tabs -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="tablist">
+          <button type="button" data-sheet="2S01" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+            2S-A: L-Winder + 6'-6" to 4' Fence
+          </button>
+          <button type="button" data-sheet="2S02" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+            2S-B: Spiral + Full 11' to 4' Fence
+          </button>
+          <button type="button" data-sheet="2S03" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+            ★ 2S-C: Ext. Stair + 8' Overhang
+          </button>
+          <button type="button" data-sheet="2S04" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+            Sections, Stairs &amp; Compare
+          </button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="btn-zoom-out" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">−</button>
+          <button type="button" id="btn-zoom-fit" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 border border-slate-300">Fit</button>
+          <button type="button" id="btn-zoom-in" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">+</button>
+          <a id="btn-open-full" href="./assets/sheet_2S01_option_A_lwinder_6ft_overhang.png" target="_blank" rel="noopener"
+             class="ml-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 no-underline">
+            Full HD ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-3.5 space-y-3.5">
+    <!-- Active Option Highlight Strip -->
+    <section id="summary-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="badge-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-900">SHEET 2S-01</span>
+            <h1 id="sheet-title" class="text-base sm:text-lg font-bold text-slate-900 m-0">Option 2S-A — Interior L-Winder + 6'-6" Over Dining to 4' Fence</h1>
+          </div>
+          <p id="sheet-desc" class="text-xs sm:text-sm text-slate-600 m-0 leading-relaxed"></p>
+        </div>
+        <div id="metric-chips" class="flex flex-wrap gap-1.5 shrink-0"></div>
+      </div>
+    </section>
+
+    <!-- Zoomable 2D Architectural Blueprint Viewer -->
+    <section class="sheet-stage" id="sheet-stage">
+      <div class="sheet-canvas-wrap" id="sheet-wrap" style="width: 100%;">
+        <img id="sheet-img" class="sheet-img" src="./assets/sheet_2S01_option_A_lwinder_6ft_overhang.png" alt="2D Architectural Blueprint" />
+      </div>
+    </section>
+
+    <!-- Compact Quick-Reference Comparison Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 pb-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900 m-0">2S-A: L-Winder + 6'-6" to 4' SB</h2>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">547 SF</span>
+        </div>
+        <p class="text-xs text-slate-600 m-0 leading-relaxed">
+          <strong>322 SF flush Floor 2 (21'-6"×15')</strong> over the 15' ADU + <strong>6'-6" over the dining bay pushed back to 4'-0" off the rear fence</strong> → unlocks a huge <strong>14'-4" open courtyard</strong>! Comfortable <strong>36" Interior L-Winder</strong> w/ bar underneath + 332 SF Play Turf.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900 m-0">2S-B: Spiral + Full 11' to 4' SB</h2>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">615 SF</span>
+        </div>
+        <p class="text-xs text-slate-600 m-0 leading-relaxed">
+          <strong>Biggest upstairs (390 SF · 26'×15')</strong> spanning the ADU + <strong>FULL 11' dining table to 4'-0" off the rear fence</strong> → 14'-4" open courtyard! Uses a <strong>5'-4" Parisian Spiral Stair</strong> + 5' Juliet balcony furniture hoist + 325 SF Play Turf.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900 m-0">★ 2S-C: Ext. Stair + 8' Overhang</h2>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">547 SF</span>
+        </div>
+        <p class="text-xs text-slate-600 m-0 leading-relaxed">
+          <strong>ZERO interior stairs lost!</strong> 322 SF Floor 2 (23'×14') over ADU + 8' over dining, accessed by an <strong>Exterior Covered Normandy Stair</strong> (10/10 acoustics, huge 155 SF Fl 1 lounge, 9'-6"/10' rear privacy buffer) + 335 SF Play Turf.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const SHEETS = {
+        "2S01": {
+          badge: "SHEET 2S-01 · 4' REAR DINING + COMFORT STAIRS",
+          title: "Option 2S-A — Interior 36\" L-Winder + 6'-6\" Over Dining to 4' Fence",
+          desc: "Floor 2 (322 SF flush 21'-6\"×15'-0\" rectangle) sits directly over the 15'×15' ADU AND encroaches 6'-6\" over the dining area—allowing the covered dining loggia to push back to 4'-0\" off the rear fence and opening a 14'-4\" sunlit courtyard in front of your house! Uses comfortable 36\" Interior L-Winder stairs w/ bar underneath.",
+          img: "./assets/sheet_2S01_option_A_lwinder_6ft_overhang.png",
+          chips: ["547 SF Total (<750 SF)", "4' Rear Dining → 14'-4\" Court", "36\" Interior L-Winder", "332 SF Play Turf"],
+        },
+        "2S02": {
+          badge: "SHEET 2S-02 · MAX FLOOR 2 + 4' REAR DINING",
+          title: "Option 2S-B — 5'-4\" Parisian Spiral + Full 11'-0\" Over Dining to 4' Fence",
+          desc: "One clean 26'-0\"×15'-0\" (390 SF!) second floor sits over BOTH the 15'×15' ADU AND the full 11'-0\" covered dining bay all the way back to 4'-0\" from the rear fence—opening a 14'-4\" sunlit courtyard! Uses a compact 5'-4\" Parisian wrought-iron spiral stair (~28 SF) + acoustic vestibule + 5' Juliet balcony hoist.",
+          img: "./assets/sheet_2S02_option_B_spiral_full_overhang.png",
+          chips: ["615 SF Total (<750 SF)", "390 SF Floor 2 Suite!", "5'-4\" Spiral + Juliet Hoist", "325 SF Play Turf"],
+        },
+        "2S03": {
+          badge: "SHEET 2S-03 · ZERO INTERIOR STAIR LOSS + 10' REAR BUFFER",
+          title: "Option 2S-C — Exterior Covered Normandy Stair + 8'-0\" Over Dining",
+          desc: "Floor 2 (322 SF · 23'×14') sits directly over the 15' ADU + encroaches 8'-0\" over the dining table with ZERO interior stair cutout on either floor—giving you the biggest unbroken downstairs lounge (~155 SF!), 10/10 guitar/Zoom acoustics, and a 9'-6\"/10' rear privacy buffer with the covered stair & wheeled grill tucked neatly behind dining.",
+          img: "./assets/sheet_2S03_option_C_ext_stair_8ft_overhang.png",
+          chips: ["547 SF Total (<750 SF)", "Ext. Normandy Stair (0 SF Lost!)", "10/10 Studio Acoustics", "335 SF Play Turf"],
+        },
+        "2S04": {
+          badge: "SHEET 2S-04 · CODE, HEIGHTS & COMPARISON",
+          title: "Vertical Sections, 2025 CRC Stair Engineering & 3-Way Scorecard",
+          desc: "Side-by-side 18'-0\" Parisian French Mansard vs. 20'-0\" Pitched 4:12 French Cottage height stack-ups (explaining why 16' fails and how transit unlocks 18'/20'), exact 2025 California Residential Code stair specs for all 3 options (plus why ship's ladders are illegal), and the full head-to-head scorecard.",
+          img: "./assets/sheet_2S04_sections_stairs_scorecard.png",
+          chips: ["18' Mansard vs 20' Pitched", "2025 CRC R318.7 Stairs", "10\"×10\" Corner Column", "Zero Budget Data"],
+        },
+      };
+
+      const imgEl = document.getElementById("sheet-img");
+      const wrapEl = document.getElementById("sheet-wrap");
+      const badgeEl = document.getElementById("badge-pill");
+      const titleEl = document.getElementById("sheet-title");
+      const descEl = document.getElementById("sheet-desc");
+      const chipsEl = document.getElementById("metric-chips");
+      const openFullEl = document.getElementById("btn-open-full");
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+
+      let zoomPct = 100;
+      function applyZoom() {
+        wrapEl.style.width = zoomPct + "%";
+      }
+
+      function selectSheet(id) {
+        const s = SHEETS[id] || SHEETS["2S01"];
+        badgeEl.textContent = s.badge;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        imgEl.src = s.img;
+        imgEl.alt = s.title;
+        openFullEl.href = s.img;
+        chipsEl.innerHTML = s.chips
+          .map((c) => '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">' + c + "</span>")
+          .join("");
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.sheet === id));
+        zoomPct = window.innerWidth < 640 ? 150 : 100;
+        applyZoom();
+      }
+
+      tabBtns.forEach((b) => b.addEventListener("click", () => selectSheet(b.dataset.sheet)));
+      document.getElementById("btn-zoom-in").addEventListener("click", () => { zoomPct = Math.min(280, zoomPct + 30); applyZoom(); });
+      document.getElementById("btn-zoom-out").addEventListener("click", () => { zoomPct = Math.max(80, zoomPct - 30); applyZoom(); });
+      document.getElementById("btn-zoom-fit").addEventListener("click", () => { zoomPct = 100; applyZoom(); });
+
+      selectSheet("2S01");
+    })();
+  </script>
+</body>
+</html>
